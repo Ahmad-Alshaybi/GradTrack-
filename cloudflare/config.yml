@@ -1,0 +1,23 @@
+# Cloudflare Tunnel Configuration
+# =========================================
+# 1. سجّل دخول في Cloudflare Dashboard
+# 2. اذهب إلى Zero Trust > Networks > Tunnels
+# 3. أنشئ نفقاً جديداً واحفظ credentials.json
+# 4. عدّل tunnel و credentials-file أدناه
+
+tunnel: YOUR_TUNNEL_ID
+credentials-file: /etc/cloudflared/credentials.json
+
+ingress:
+  # الدومين الرئيسي يذهب للـ nginx
+  - hostname: yourdomain.com
+    service: http://nginx:80
+    originRequest:
+      noTLSVerify: false
+
+  # www تحويل
+  - hostname: www.yourdomain.com
+    service: http://nginx:80
+
+  # fallback مطلوب دائماً
+  - service: http_status:404
